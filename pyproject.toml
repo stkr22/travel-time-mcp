@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "travel-time-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "MCP server that answers travel time questions."
 authors = [
     { name = "stkr22", email = "stkr22@github.com" }
