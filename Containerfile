@@ -25,9 +25,11 @@ RUN --mount=type=cache,target=/root/.cache \
 FROM docker.io/library/python:3.14.7-slim-trixie@sha256:ce40764625a4ff50df3548277632e7f96c4e77fe75fa848aae9885476e7df5a4
 
 ENV PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1
+    PYTHONDONTWRITEBYTECODE=1 \
+    TRAVEL_TIME_DATABASE_PATH=/data/travel-time.sqlite3
 
-RUN addgroup --system --gid 1001 appuser && adduser --system --uid 1001 --no-create-home --ingroup appuser appuser
+RUN addgroup --system --gid 1001 appuser && adduser --system --uid 1001 --no-create-home --ingroup appuser appuser \
+    && install -d -o appuser -g appuser /data
 
 WORKDIR /app
 COPY --from=build-python /app/.venv /app/.venv

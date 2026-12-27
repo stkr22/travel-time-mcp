@@ -5,9 +5,16 @@
 MCP server that answers travel time questions, over streamable HTTP (overview and configuration in README.md):
 
 - `src/travel_time_mcp/server.py` – MCP server, bearer-token auth and the ASGI app; tools are registered in `build_mcp`
+- `src/travel_time_mcp/service.py` – the logic behind the tools: reuse, last walk, fallback to straight-line guesses
+- `src/travel_time_mcp/transitous.py` – Transitous client: request budget, pause after failures, one request at a time
+- `src/travel_time_mcp/storage.py` – all SQL; SQLite with R\*Tree indexes
+- `src/travel_time_mcp/places.py` – `PlaceSource` interface and the GeoJSON source
+- `src/travel_time_mcp/models.py`, `geo.py`, `metrics.py` – tool types, distances, Prometheus metrics
 - `src/travel_time_mcp/config.py` – settings from `TRAVEL_TIME_*` environment variables
 - `src/travel_time_mcp/cli.py` – the `travel-time-mcp` command
-- `tests/` – pytest suite; talks to the ASGI app through Starlette's test client
+- `tests/` – pytest suite; talks to the ASGI app through Starlette's test client and to a fake Transitous (`conftest.py`).
+  Tests must not call the real one
+- `benchmarks/` – scripts to run on the target hardware
 
 The uv version is pinned in four places that must move together: `[tool.uv]` and `[build-system]` in `pyproject.toml`,
 `Containerfile` and `.devcontainer/devcontainer.json`.
