@@ -145,3 +145,9 @@ cython_debug/
 
 # Local development secrets
 .env.local
+
+# Local database and places
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.geojson
