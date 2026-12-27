@@ -1,0 +1,57 @@
+{
+	"name": "travel-time-mcp-dev-environment",
+	"image": "ghcr.io/stkr22/devcontainer-python-container:1.5.0@sha256:94c35390676241f49f65561340fc23b59d7db15cdd878ad73a8f459ebae23b2c",
+	"features": {
+		// Pinned to match [tool.uv] required-version in pyproject.toml: a newer
+		// uv minor makes `uv sync` refuse to run, which silently broke
+		// postCreateCommand before. Bump both together.
+		"ghcr.io/stkr22/devcontainer-features/uv:1.2.1": {
+			"version": "0.14.0"
+		},
+		"ghcr.io/devcontainer-community/devcontainer-features/starship.rs:1": {},
+		"ghcr.io/stkr22/devcontainer-features/claude-code:4.1.0": {}
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python",
+				"samuelcolvin.jinjahtml",
+				"streetsidesoftware.code-spell-checker",
+				"christian-kohler.path-intellisense",
+				"charliermarsh.ruff",
+				"astral-sh.ty",
+				"tamasfe.even-better-toml",
+				"github.vscode-github-actions",
+				"oderwat.indent-rainbow",
+				"mhutchie.git-graph",
+				"vivaxy.vscode-conventional-commits"
+			],
+			"settings": {
+				"files.trimFinalNewlines": true,
+				"files.trimTrailingWhitespace": true,
+				"files.insertFinalNewline": true,
+				"[python]": {
+					"editor.formatOnSave": true,
+					"editor.codeActionsOnSave": {
+						"source.fixAll": "explicit",
+						"source.organizeImports": "explicit"
+					},
+					"editor.defaultFormatter": "charliermarsh.ruff"
+				},
+				"python.defaultInterpreterPath": "/workspaces/.venv/bin/python",
+				"python.testing.unittestEnabled": false,
+				"python.testing.pytestEnabled": true,
+				"cSpell.files": [
+					"src"
+				]
+			}
+		}
+	},
+	"remoteEnv": {
+		"CLAUDE_CODE_OAUTH_TOKEN": "${localEnv:CLAUDE_CODE_OAUTH_TOKEN}"
+	},
+	"postCreateCommand": {
+		"uv-sync": "uv sync --group dev",
+		"uv-prek": "uv tool run prek install"
+	}
+}
