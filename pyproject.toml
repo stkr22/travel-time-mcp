@@ -11,7 +11,7 @@ authors = [
 ]
 readme = "README.md"
 license = "GPL-3.0-only"
-requires-python = ">=3.14,<3.15"
+requires-python = ">=3.15,<3.16"
 license-files = [
     "LICENSE",
 ]
@@ -20,7 +20,7 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Programming Language :: Python",
     "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3.14"
+    "Programming Language :: Python :: 3.15"
 ]
 
 dependencies = [
@@ -66,6 +66,9 @@ testpaths = [
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 timeout = "30"
+
+[tool.coverage.report]
+fail_under = 80
 
 [tool.ruff]
 line-length = 120
